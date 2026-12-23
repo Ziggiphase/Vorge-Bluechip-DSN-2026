@@ -38,17 +38,17 @@ We have configured a multi-stage Docker build to serve both the React frontend a
 
 ```bash
 # 1. Clone the repository
-git clone <repo-url>
-cd Bluechip_Tech_X_DSN_2026
+git clone https://github.com/Ziggiphase/Vorge-Bluechip-DSN-2026.git
+cd Vorge-Bluechip-DSN-2026
 
 # 2. Build the unified Docker Image
 docker build -t vorge-platform .
 
 # 3. Run the container
-docker run -p 8000:8000 vorge-platform
+docker run -p 8000:8000 -e GROQ_API_KEY=your_key vorge-platform
 ```
 
-Once running, open your browser to `http://localhost:8000` and enter your Groq API key in the UI modal to begin simulation!
+Once running, open your browser to `http://localhost:8000` to begin.
 
 ### Local Development Setup
 If you wish to run the frontend and backend separately for development:
@@ -56,6 +56,7 @@ If you wish to run the frontend and backend separately for development:
 **Backend (Terminal 1):**
 ```bash
 pip install -r requirements.txt
+export GROQ_API_KEY=your_key   # PowerShell: $env:GROQ_API_KEY="your_key"
 uvicorn app.main:app --reload
 ```
 
